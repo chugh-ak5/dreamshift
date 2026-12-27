@@ -54,10 +54,15 @@ runcmd:
 | Google Cloud | [Create instance](https://console.cloud.google.com/compute/instancesAdd) → Advanced → Management → Metadata, key `user-data` | `e2-standard-4` | ~$98 / month |
 | Vultr | [Deploy](https://my.vultr.com/deploy/) → Cloud Compute → Additional features → Cloud-init user data | 4 vCPU, 8 GB | $40–48 / month |
 | Akamai (Linode) | [Create Linode](https://cloud.linode.com/linodes/create) → Add user data | Linode 8 GB | $48 / month |
+| Oracle Cloud | Create VM instance → Ubuntu 24.04 (ARM64) → Initialization script (cloud-init) | `VM.Standard.A1.Flex` (4 OCPU, 24 GB) | Always Free tier (subject to region capacity) |
 
 Prices change; check the provider. 2 vCPU and 4 GB work too, from about $24 a month. A provider firewall in front of
-the machine (AWS security groups, Google Cloud's VPC firewall) must let in 22/tcp, 443/tcp, 3478/udp, 41642/udp and
+the machine (AWS security groups, Google Cloud's VPC firewall, Oracle Cloud VCN security lists) must let in 22/tcp, 443/tcp, 3478/udp, 41642/udp and
 8444/tcp (where connector sign-ins come back to, from every device: [mesh.md](mesh.md#sign-ins)).
+
+**Oracle Cloud notes.** `install.sh` supports `arm64` on Ubuntu 24.04, handles Oracle Cloud public IPv4 lookup
+via IMDS (#5308), and removes the default catch-all `iptables` `INPUT REJECT` rule that would otherwise shadow
+`ufw` (#5309). Make sure your VCN security list also allows the ports above.
 
 ## 2. Your invite link
 

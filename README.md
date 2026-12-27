@@ -49,6 +49,10 @@ buttons, in one list, Needs you, on the web, the desktop app, your phone and Wha
 
 ## Get started
 
+> **Want to try it before renting a server?** Run Dreamshift locally on an existing Linux or macOS machine in about
+> 5 minutes (isolated in `/tmp/td-dev`, with `TASKDESK_REPORT_URL=off`): follow
+> [First run in CONTRIBUTING.md](CONTRIBUTING.md#first-run-linux-or-macos-about-5-minutes).
+
 ### 1. The desktop app (recommended)
 
 Download it and open it. Your agents run on a small server, so they keep working while your computer sleeps. The app
